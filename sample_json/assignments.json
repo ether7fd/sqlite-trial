@@ -1,0 +1,30 @@
+{
+  "table": "assignments",
+  "schema": {
+    "sql": "CREATE TABLE assignments (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    employee_id INTEGER NOT NULL,\n    project_id INTEGER NOT NULL,\n    role TEXT DEFAULT 'member',\n    assigned_at TEXT,\n    FOREIGN KEY (employee_id) REFERENCES employees(id),\n    FOREIGN KEY (project_id) REFERENCES projects(id)\n)",
+    "columns": [
+      {"cid": 0, "name": "id", "type": "INTEGER", "notnull": false, "default_value": null, "pk": 1},
+      {"cid": 1, "name": "employee_id", "type": "INTEGER", "notnull": true, "default_value": null, "pk": 0},
+      {"cid": 2, "name": "project_id", "type": "INTEGER", "notnull": true, "default_value": null, "pk": 0},
+      {"cid": 3, "name": "role", "type": "TEXT", "notnull": false, "default_value": "'member'", "pk": 0},
+      {"cid": 4, "name": "assigned_at", "type": "TEXT", "notnull": false, "default_value": null, "pk": 0}
+    ],
+    "indexes": [
+      {"name": "idx_assign_emp", "sql": "CREATE INDEX idx_assign_emp ON assignments(employee_id)", "unique": false, "columns": ["employee_id"]},
+      {"name": "idx_assign_proj", "sql": "CREATE INDEX idx_assign_proj ON assignments(project_id)", "unique": false, "columns": ["project_id"]}
+    ],
+    "foreign_keys": [
+      {"id": 0, "seq": 0, "table": "projects", "from": "project_id", "to": "id"},
+      {"id": 1, "seq": 0, "table": "employees", "from": "employee_id", "to": "id"}
+    ]
+  },
+  "data": [
+    {"id": 1, "employee_id": 1, "project_id": 1, "role": "lead", "assigned_at": "2025-01-01"},
+    {"id": 2, "employee_id": 2, "project_id": 1, "role": "member", "assigned_at": "2025-01-15"},
+    {"id": 3, "employee_id": 7, "project_id": 1, "role": "member", "assigned_at": "2025-02-01"},
+    {"id": 4, "employee_id": 1, "project_id": 2, "role": "lead", "assigned_at": "2025-03-01"},
+    {"id": 5, "employee_id": 3, "project_id": 2, "role": "member", "assigned_at": "2025-03-15"},
+    {"id": 6, "employee_id": 5, "project_id": 3, "role": "lead", "assigned_at": "2024-10-01"},
+    {"id": 7, "employee_id": 6, "project_id": 3, "role": "member", "assigned_at": "2024-10-15"}
+  ]
+}

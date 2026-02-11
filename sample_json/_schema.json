@@ -1,0 +1,20 @@
+{
+  "table_order": [
+    "departments",
+    "employees",
+    "projects",
+    "assignments"
+  ],
+  "views": [
+    {
+      "name": "employee_summary",
+      "sql": "CREATE VIEW employee_summary AS\nSELECT e.name AS employee, d.name AS department, e.salary\nFROM employees e\nJOIN departments d ON e.department_id = d.id\nORDER BY d.name, e.name"
+    }
+  ],
+  "triggers": [
+    {
+      "name": "update_employee_timestamp",
+      "sql": "CREATE TRIGGER update_employee_timestamp AFTER UPDATE ON employees\nBEGIN\n    UPDATE employees SET updated_at = datetime('now') WHERE id = NEW.id;\nEND"
+    }
+  ]
+}

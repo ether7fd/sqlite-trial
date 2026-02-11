@@ -1,0 +1,20 @@
+{
+  "table": "departments",
+  "schema": {
+    "sql": "CREATE TABLE departments (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    name TEXT NOT NULL UNIQUE,\n    location TEXT,\n    budget REAL DEFAULT 0\n)",
+    "columns": [
+      {"cid": 0, "name": "id", "type": "INTEGER", "notnull": false, "default_value": null, "pk": 1},
+      {"cid": 1, "name": "name", "type": "TEXT", "notnull": true, "default_value": null, "pk": 0},
+      {"cid": 2, "name": "location", "type": "TEXT", "notnull": false, "default_value": null, "pk": 0},
+      {"cid": 3, "name": "budget", "type": "REAL", "notnull": false, "default_value": "0", "pk": 0}
+    ],
+    "indexes": [],
+    "foreign_keys": []
+  },
+  "data": [
+    {"id": 1, "name": "Engineering", "location": "Tokyo", "budget": 5000000.0},
+    {"id": 2, "name": "Sales", "location": "Osaka", "budget": 3000000.0},
+    {"id": 3, "name": "HR", "location": "Tokyo", "budget": 1500000.0},
+    {"id": 4, "name": "Marketing", "location": "Fukuoka", "budget": 2000000.0}
+  ]
+}

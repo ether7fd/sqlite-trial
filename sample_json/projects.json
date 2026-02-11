@@ -1,0 +1,21 @@
+{
+  "table": "projects",
+  "schema": {
+    "sql": "CREATE TABLE projects (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    name TEXT NOT NULL,\n    description TEXT,\n    start_date TEXT,\n    end_date TEXT,\n    status TEXT DEFAULT 'active'\n)",
+    "columns": [
+      {"cid": 0, "name": "id", "type": "INTEGER", "notnull": false, "default_value": null, "pk": 1},
+      {"cid": 1, "name": "name", "type": "TEXT", "notnull": true, "default_value": null, "pk": 0},
+      {"cid": 2, "name": "description", "type": "TEXT", "notnull": false, "default_value": null, "pk": 0},
+      {"cid": 3, "name": "start_date", "type": "TEXT", "notnull": false, "default_value": null, "pk": 0},
+      {"cid": 4, "name": "end_date", "type": "TEXT", "notnull": false, "default_value": null, "pk": 0},
+      {"cid": 5, "name": "status", "type": "TEXT", "notnull": false, "default_value": "'active'", "pk": 0}
+    ],
+    "indexes": [],
+    "foreign_keys": []
+  },
+  "data": [
+    {"id": 1, "name": "Web Redesign", "description": "Corporate website redesign project", "start_date": "2025-01-01", "end_date": "2025-06-30", "status": "active"},
+    {"id": 2, "name": "Mobile App", "description": "iOS/Android app development", "start_date": "2025-03-01", "end_date": null, "status": "active"},
+    {"id": 3, "name": "Data Migration", "description": "Legacy system data migration", "start_date": "2024-10-01", "end_date": "2025-02-28", "status": "completed"}
+  ]
+}

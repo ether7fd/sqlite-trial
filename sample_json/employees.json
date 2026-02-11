@@ -1,0 +1,31 @@
+{
+  "table": "employees",
+  "schema": {
+    "sql": "CREATE TABLE employees (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    name TEXT NOT NULL,\n    email TEXT UNIQUE,\n    department_id INTEGER NOT NULL,\n    salary REAL,\n    profile_image BLOB,\n    updated_at TEXT,\n    FOREIGN KEY (department_id) REFERENCES departments(id)\n)",
+    "columns": [
+      {"cid": 0, "name": "id", "type": "INTEGER", "notnull": false, "default_value": null, "pk": 1},
+      {"cid": 1, "name": "name", "type": "TEXT", "notnull": true, "default_value": null, "pk": 0},
+      {"cid": 2, "name": "email", "type": "TEXT", "notnull": false, "default_value": null, "pk": 0},
+      {"cid": 3, "name": "department_id", "type": "INTEGER", "notnull": true, "default_value": null, "pk": 0},
+      {"cid": 4, "name": "salary", "type": "REAL", "notnull": false, "default_value": null, "pk": 0},
+      {"cid": 5, "name": "profile_image", "type": "BLOB", "notnull": false, "default_value": null, "pk": 0},
+      {"cid": 6, "name": "updated_at", "type": "TEXT", "notnull": false, "default_value": null, "pk": 0}
+    ],
+    "indexes": [
+      {"name": "idx_emp_department", "sql": "CREATE INDEX idx_emp_department ON employees(department_id)", "unique": false, "columns": ["department_id"]},
+      {"name": "idx_emp_salary", "sql": "CREATE INDEX idx_emp_salary ON employees(salary)", "unique": false, "columns": ["salary"]}
+    ],
+    "foreign_keys": [
+      {"id": 0, "seq": 0, "table": "departments", "from": "department_id", "to": "id"}
+    ]
+  },
+  "data": [
+    {"id": 1, "name": "Tanaka Taro", "email": "tanaka@example.com", "department_id": 1, "salary": 800000.0, "profile_image": {"__blob_base64__": "iVBORw0KGgo="}, "updated_at": "2025-01-15 09:00:00"},
+    {"id": 2, "name": "Suzuki Hanako", "email": "suzuki@example.com", "department_id": 1, "salary": 750000.0, "profile_image": null, "updated_at": "2025-02-01 10:30:00"},
+    {"id": 3, "name": "Sato Kenji", "email": "sato@example.com", "department_id": 2, "salary": 700000.0, "profile_image": {"__blob_base64__": "R0lGODlhAQABAA=="}, "updated_at": "2025-01-20 14:00:00"},
+    {"id": 4, "name": "Yamamoto Yuki", "email": "yamamoto@example.com", "department_id": 3, "salary": 650000.0, "profile_image": null, "updated_at": null},
+    {"id": 5, "name": "Watanabe Rina", "email": "watanabe@example.com", "department_id": 2, "salary": 720000.0, "profile_image": null, "updated_at": "2025-03-10 08:45:00"},
+    {"id": 6, "name": "Ito Daiki", "email": null, "department_id": 4, "salary": 680000.0, "profile_image": null, "updated_at": "2025-04-01 11:00:00"},
+    {"id": 7, "name": "Nakamura Aoi", "email": "nakamura@example.com", "department_id": 1, "salary": 900000.0, "profile_image": {"__blob_base64__": "AQIDBA=="}, "updated_at": "2025-05-01 09:30:00"}
+  ]
+}
